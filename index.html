@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的正缘是哪种男明星类型？</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:#fff;overflow-x:hidden;
+    background:
+      radial-gradient(ellipse 90% 55% at 85% -5%,rgba(217,70,239,.45),transparent 60%),
+      radial-gradient(ellipse 80% 50% at 5% 105%,rgba(124,58,237,.55),transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 55%,rgba(76,29,149,.5),transparent 70%),
+      linear-gradient(165deg,#1b0533 0%,#2a0a4a 38%,#3b0764 68%,#17042e 100%);
+    background-attachment:fixed;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+  .moon{position:fixed;top:34px;right:26px;width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff7d6,#f5d97e 70%);
+    box-shadow:0 0 42px 10px rgba(245,217,126,.45);z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 22px 48px;min-height:100dvh;display:flex;flex-direction:column}
+  .screen{display:none;flex:1;flex-direction:column}
+  .screen.on{display:flex;animation:fade .45s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .kicker{text-align:center;letter-spacing:.42em;font-size:12px;color:#e9d5ff;opacity:.85;margin-top:6vh}
+  h1{font-size:52px;line-height:1.16;font-weight:900;text-align:center;margin-top:18px;
+    text-shadow:0 4px 30px rgba(217,70,239,.55)}
+  h1 .hl{background:linear-gradient(92deg,#f9a8d4,#e879f9 55%,#a78bfa);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{text-align:center;color:#ddd6fe;font-size:15px;line-height:1.8;margin-top:20px}
+  .types{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:28px}
+  .types span{font-size:13px;padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(233,213,255,.45);background:rgba(255,255,255,.07);backdrop-filter:blur(4px)}
+  .btn{display:block;width:100%;border:none;cursor:pointer;border-radius:999px;
+    padding:18px;font-size:19px;font-weight:800;color:#fff;letter-spacing:.14em;
+    background:linear-gradient(92deg,#db2777,#9333ea);
+    box-shadow:0 12px 34px rgba(219,39,119,.5),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .start{margin-top:auto}
+  .note{text-align:center;font-size:12px;color:#c4b5fd;opacity:.75;margin-top:16px;line-height:1.7}
+  .top{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .back{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;
+    width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+  .back:disabled{opacity:.3}
+  .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#f472b6,#a855f7);transition:width .35s ease}
+  .count{font-size:13px;color:#e9d5ff;flex:none;font-variant-numeric:tabular-nums}
+  .qnum{margin-top:9vh;font-size:13px;letter-spacing:.3em;color:#f0abfc}
+  .qtext{font-size:27px;font-weight:800;line-height:1.45;margin-top:12px;min-height:78px}
+  .opts{margin-top:26px;display:flex;flex-direction:column;gap:13px}
+  .opt{text-align:left;cursor:pointer;color:#fff;font-size:16.5px;line-height:1.5;
+    padding:17px 19px;border-radius:18px;border:1.5px solid rgba(233,213,255,.35);
+    background:rgba(255,255,255,.07);backdrop-filter:blur(5px);transition:all .15s;font-family:inherit}
+  .opt:active{transform:scale(.985)}
+  .opt.sel{border-color:#f472b6;background:linear-gradient(92deg,rgba(219,39,119,.45),rgba(147,51,234,.45));
+    box-shadow:0 8px 26px rgba(219,39,119,.4)}
+  .r-kicker{text-align:center;letter-spacing:.4em;font-size:12px;color:#e9d5ff;margin-top:4vh}
+  .r-name{font-size:46px;font-weight:900;text-align:center;margin-top:14px;line-height:1.2;
+    background:linear-gradient(92deg,#fbcfe8,#e879f9,#a78bfa);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 22px rgba(217,70,239,.45))}
+  .r-tag{text-align:center;font-size:16px;color:#f5d0fe;margin-top:10px}
+  .card{margin-top:26px;border-radius:22px;padding:22px 20px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(233,213,255,.3);backdrop-filter:blur(6px)}
+  .card h3{font-size:14px;letter-spacing:.24em;color:#f0abfc;margin-bottom:9px}
+  .card p{font-size:15.5px;line-height:1.85;color:#ede9fe}
+  .card+.card{margin-top:14px}
+  .hidden-box{text-align:center;margin-top:20px;font-size:15px;color:#ddd6fe}
+  .hidden-box b{color:#f9a8d4;font-size:18px}
+  .actions{margin-top:30px;display:flex;flex-direction:column;gap:13px}
+  .btn.ghost{background:rgba(255,255,255,.1);border:1.5px solid rgba(233,213,255,.5);box-shadow:none}
+  .overlay{position:fixed;inset:0;z-index:9;background:rgba(10,2,24,.92);display:none;
+    flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  .overlay.on{display:flex}
+  .overlay img{max-width:100%;max-height:76dvh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .overlay p{margin-top:18px;font-size:15px;color:#e9d5ff;text-align:center;line-height:1.7}
+  .overlay button{margin-top:16px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);
+    padding:11px 34px;border-radius:999px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="moon"></div>
+<div class="wrap">
+
+  <section class="screen on" id="s-home">
+    <p class="kicker">SOULMATE TYPE TEST</p>
+    <h1>你的正缘<br>是哪种<span class="hl">男明星</span><br>类型？</h1>
+    <p class="sub">20道恋爱场景题，凭第一反应选<br>测出你的正缘画像和心动信号</p>
+    <div class="types">
+      <span>温柔绅士型</span><span>清爽少年型</span><span>霸气总裁型</span>
+      <span>文艺才子型</span><span>阳光运动型</span><span>痞帅浪子型</span>
+    </div>
+    <div class="start">
+      <button class="btn" onclick="start()">开始测试 ♥</button>
+      <p class="note">趣味测试，不是心理诊断<br>结果只代表你此刻的心动偏好</p>
+    </div>
+  </section>
+
+  <section class="screen" id="s-quiz">
+    <div class="top">
+      <button class="back" id="backBtn" onclick="prev()">‹</button>
+      <div class="bar"><i id="barFill"></i></div>
+      <span class="count" id="count">1/20</span>
+    </div>
+    <p class="qnum" id="qnum">QUESTION 01</p>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="screen" id="s-result">
+    <p class="r-kicker">你的正缘类型是</p>
+    <h2 class="r-name" id="rName"></h2>
+    <p class="r-tag" id="rTag"></p>
+    <div class="card"><h3>正 缘 画 像</h3><p id="rPortrait"></p></div>
+    <div class="card"><h3>心 动 信 号</h3><p id="rSignal"></p></div>
+    <div class="card"><h3>相 处 模 式</h3><p id="rMode"></p></div>
+    <div class="card"><h3>避 雷 提 醒</h3><p id="rAvoid"></p></div>
+    <p class="hidden-box">你的隐藏正缘是 <b id="rHidden"></b><br><span style="font-size:13px;opacity:.8">如果主类型没出现，他大概率是你的第二心动款</span></p>
+    <div class="actions">
+      <button class="btn" onclick="saveCard()">保存结果卡 ♥</button>
+      <button class="btn ghost" onclick="restart()">重新测试</button>
+    </div>
+    <p class="note">趣味测试，不是心理诊断 · 测完发给闺蜜看看她是哪种</p>
+  </section>
+</div>
+
+<div class="overlay" id="overlay">
+  <img id="cardImg" alt="结果卡">
+  <p>长按图片保存到相册<br>发朋友圈/小红书晒出你的正缘类型</p>
+  <button onclick="document.getElementById('overlay').classList.remove('on')">关闭</button>
+</div>
+
+<script>
+/* 类型: 0温柔绅士 1清爽少年 2霸气总裁 3文艺才子 4阳光运动 5痞帅浪子 */
+const TYPES=[
+ {name:"温柔绅士型",tag:"「被他爱着，像被月光稳稳接住」",
+  portrait:"他不一定是人群里最耀眼的那个，但一定是最让你安心的。记得你随口提过的小事，雨天把伞偏向你，情绪稳定、说话有分寸，像偶像剧里永远在女主身后撑伞的男二——只不过这次，他是你的男主。",
+  signal:"他对所有人都有礼貌，唯独对你多了一份偏爱：记住你的喜好、留意你的情绪、你随口一句话他都放在心上。温柔对他不是人设，是本能。",
+  mode:"细水长流型。没有轰轰烈烈的拉扯，只有日复一日的体贴和回应。你在外面再能扛，在他面前可以放心做小朋友。",
+  avoid:"太温柔的人容易没脾气、回避冲突。注意他是不是只会说「都听你的」却从不表达自己——健康的温柔，是有主见的体贴。"},
+ {name:"清爽少年型",tag:"「他一笑，整个夏天都亮了」",
+  portrait:"白衬衫、干净的笑、耳尖泛红的少年感。他的喜欢藏不住：开心全写在脸上，紧张会结巴，靠近你时心跳比你还大声。和他在一起，像回到校园里偷偷心动的那个夏天。",
+  signal:"他总找各种理由出现在你身边，分享欲爆棚，什么小事都想第一个告诉你。你一回消息，他秒回；你一夸他，他能开心一整天。",
+  mode:"打打闹闹像朋友，甜甜蜜蜜像初恋。一起探店、拍照、熬夜聊天，恋爱谈得像青春剧，永远有新鲜感和笑声。",
+  avoid:"少年感不等于幼稚。如果他只会撒娇却扛不起事、遇事就躲，那是没长大。真正的清爽少年，纯粹但有担当。"},
+ {name:"霸气总裁型",tag:"「全世界他只对你低头」",
+  portrait:"气场强大、做事果断、目标明确。他的人生有规划，而你，是他规划里最重要的一环。对外雷厉风行，对你却把所有耐心和例外都给了出来，反差感直接拉满。",
+  signal:"他不说废话，但事事有回应、件件有着落。你遇到麻烦，他第一时间出现；你想要的，他默默安排好。他的爱是行动，不是嘴上说说。",
+  mode:"被照顾、被安排、被坚定选择。你不用猜他的心思，他认定了就不会放手。生活稳定又有品质，安全感爆棚。",
+  avoid:"强势和控制只有一线之隔。如果他的「为你好」变成替你做所有决定、干涉你的社交，那就不是霸气，是控制欲，赶紧跑。"},
+ {name:"文艺才子型",tag:"「他把浪漫写进了日常里」",
+  portrait:"他有自己的精神世界：音乐、电影、书和远方。说话有画面感，情绪细腻，懂你的奇奇怪怪。和他在一起，平凡的日子也能过成文艺片，连晚霞都有了意义。",
+  signal:"他会把喜欢你的心事藏进歌单、书签和深夜分享的句子里。他记得你说过的话，并在某个不经意的瞬间，用一句诗回应你。",
+  mode:"灵魂共鸣型。聊得来比什么都重要，你们能从一首歌聊到人生。仪式感拉满，纪念日、惊喜、手写信一样不少。",
+  avoid:"文艺青年容易沉浸在自己的情绪里、敏感多愁。注意他是浪漫，还是只爱浪漫本身——爱你的人，会把诗意落到实处。"},
+ {name:"阳光运动型",tag:"「和他在一起，每天都是晴天」",
+  portrait:"健康、明亮、充满生命力。他的笑容有感染力，行动力超强，永远在计划下一次出发。和他在一起，你会被带动着去运动、去旅行、去把生活过得热气腾腾。",
+  signal:"他总想带你一起玩：打球、骑行、爬山、探店。他的喜欢很直接，不绕弯子，开心就笑，想你就约，情绪价值给得又满又稳。",
+  mode:"活力满满的搭子式恋爱。一起流汗、一起干饭、一起看世界。你低落的时候，他不讲大道理，直接拉你出门晒太阳。",
+  avoid:"阳光开朗也要看他是否专一。如果他对谁都热情、边界感模糊，那不是阳光是中央空调。真正的阳光型，只对你一个人发光。"},
+ {name:"痞帅浪子型",tag:"「明知道危险，还是忍不住心动」",
+  portrait:"坏笑、桃花眼、若即若离的神秘感。他身上有种不羁的魅力，像深夜的风，抓不住又忘不掉。你明知道他不是最稳妥的选择，心跳却偏偏为他加速。",
+  signal:"他撩人于无形：一句漫不经心的话、一个意味深长的眼神，就能让你想一整晚。他的忽冷忽热，反而让你更想靠近、更想征服。",
+  mode:"张力拉满、永远有新鲜感。和他恋爱像坐过山车，刺激、心动、猜不透。平淡这两个字，在你们之间不存在。",
+  avoid:"这是最需要清醒的一种。浪子的魅力如果只剩暧昧和拉扯、从不给你确定性，那就是消耗。真正为你收心的浪子，会主动给你名分和安全感。"}
+];
+const QUESTIONS=[
+ ["理想中的第一次约会是？",[["安静的餐厅，他细心帮你点菜",0],["校园散步，喝奶茶聊到天黑",1],["户外骑行，吹风看日落",4],["书店和展览，慢慢逛一下午",3]]],
+ ["哪一瞬间最让你心动？",[["他做事果断，气场强大",2],["他坏坏一笑，有点危险感",5],["他记得你随口提的小习惯",0],["他笑起来干干净净",1]]],
+ ["你最吃哪种聊天风格？",[["分享歌单和打动他的句子",3],["语音元气满满，约你出去玩",4],["话不多，但事事有回应",2],["偶尔撩一句，神秘感拉满",5]]],
+ ["哪种穿搭最戳你？",[["白衬衫配帆布鞋，清清爽爽",1],["西装笔挺，温柔又体面",0],["文艺叠穿，自带氛围感",3],["皮衣耳钉，痞帅有个性",5]]],
+ ["吵架之后，你希望他？",[["先冷静下来，好好沟通",0],["直接解决问题，绝不冷战",2],["带你去吃好吃的，哄你开心",4],["委屈巴巴地来求原谅",1]]],
+ ["你最欣赏他的哪种才华？",[["会写歌、画画，有才华",3],["事业头脑强，能扛事",2],["舞台魅力强，闪闪发光",5],["运动全能，体力超好",4]]],
+ ["理想的周末是？",[["爬山打球，活力满满",4],["看展看电影，文艺一下",3],["在家做饭，岁月静好",0],["他安排好行程，带你去玩",2]]],
+ ["哪个细节最让你沦陷？",[["他紧张时耳尖泛红",1],["他靠近时你心跳加速",5],["雨天他把伞偏向你",0],["他为你写了一首歌",3]]],
+ ["朋友会怎么评价他？",[["靠谱，有担当",2],["阳光，特别好相处",4],["乖乖的，弟弟感十足",1],["绅士，有教养",0]]],
+ ["你向往的未来生活是？",[["浪漫，有仪式感",3],["自由刺激，永不无聊",5],["稳定富足，被好好照顾",2],["健康活力，到处旅行",4]]],
+ ["他吃醋的样子，你希望是？",[["占有欲全写在脸上",5],["小声说他有点不开心",1],["理性表达他在乎你",0],["霸道宣示主权",2]]],
+ ["收到什么礼物最开心？",[["你随口提过、他记下小东西",0],["一封手写信",3],["带你体验一项新运动",4],["他亲手做的小手工",1]]],
+ ["哪种声音最让你心动？",[["低沉有磁性",2],["慵懒带笑，撩人于无形",5],["清澈温柔，像读诗",3],["明亮有活力",4]]],
+ ["你遇到困难时，希望他？",[["陪你慢慢想办法",0],["立刻出面帮你解决",2],["陪你一起熬过去",1],["带你出去散心换心情",5]]],
+ ["哪种眼神最勾你？",[["深情又带点忧郁",3],["清澈明亮，笑意满满",4],["桃花眼，看谁都深情",5],["温柔专注，只看你",0]]],
+ ["理想的旅行方式是？",[["背包出行，拍照打卡",1],["酒店行程全安排妥当",2],["小众城市，看展喝咖啡",3],["自驾户外，探险撒野",4]]],
+ ["他夸你哪一句最受用？",[["你真的很温柔细心",0],["你怎么这么可爱",1],["你今天好有魅力",5],["你身上有种灵气",3]]],
+ ["你喜欢的恋爱节奏是？",[["确定关系果断，不拖泥带水",2],["细水长流，慢慢升温",0],["热烈直接，喜欢就说",4],["慢慢暧昧，享受心动",1]]],
+ ["他的哪个小缺点你能接受？",[["有点敏感多愁",3],["爱自由，不太黏人",5],["强势，爱替你安排",2],["太温柔，几乎没脾气",0]]],
+ ["想象一下婚后生活，你最想要？",[["一起运动旅行，活力不减",4],["打打闹闹，像最好的朋友",1],["柴米油盐里也有诗和远方",3],["永远有新鲜感，浪漫不散场",5]]]
+];
+let cur=0,answers=new Array(QUESTIONS.length).fill(-1),result=null,hidden=null;
+const $=id=>document.getElementById(id);
+(function(){const box=$('stars');for(let i=0;i<110;i++){const s=document.createElement('i');
+ const sz=Math.random()<.85?2:3;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-delay:${(Math.random()*2.6).toFixed(2)}s`;box.appendChild(s);}})();
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0)}
+function start(){cur=0;answers.fill(-1);show('s-quiz');render()}
+function restart(){start()}
+function render(){
+ const [q,opts]=QUESTIONS[cur];
+ $('qnum').textContent='QUESTION '+String(cur+1).padStart(2,'0');
+ $('qtext').textContent=q;
+ $('count').textContent=(cur+1)+'/'+QUESTIONS.length;
+ $('barFill').style.width=((cur+1)/QUESTIONS.length*100)+'%';
+ $('backBtn').disabled=cur===0;
+ const box=$('opts');box.innerHTML='';
+ opts.forEach(([text,type],i)=>{
+   const b=document.createElement('button');b.className='opt'+(answers[cur]===i?' sel':'');
+   b.textContent=text;b.onclick=()=>choose(i);box.appendChild(b);
+ });
+}
+function choose(i){
+ answers[cur]=i;render();
+ setTimeout(()=>{ if(cur<QUESTIONS.length-1){cur++;render()} else finish() },220);
+}
+function prev(){ if(cur>0){cur--;render()} }
+function finish(){
+ const score=[0,0,0,0,0,0];
+ answers.forEach((a,i)=>{ if(a>=0) score[QUESTIONS[i][1][a][1]]++ });
+ const order=score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
+ result=TYPES[order[0][1]];hidden=TYPES[order[1][1]];
+ $('rName').textContent=result.name;
+ $('rTag').textContent=result.tag;
+ $('rPortrait').textContent=result.portrait;
+ $('rSignal').textContent=result.signal;
+ $('rMode').textContent=result.mode;
+ $('rAvoid').textContent=result.avoid;
+ $('rHidden').textContent=hidden.name;
+ show('s-result');
+}
+function wrap(ctx,text,x,y,maxW,lh){
+ let line='',yy=y;
+ for(const ch of text){
+   if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh}
+   else line+=ch;
+ }
+ if(line)ctx.fillText(line,x,yy);
+ return yy+lh;
+}
+function drawCard(){
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;
+ const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,1080,1350);
+ g.addColorStop(0,'#2a0a4a');g.addColorStop(.55,'#4c1d95');g.addColorStop(1,'#17042e');
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ const rg=x.createRadialGradient(920,60,40,920,60,560);
+ rg.addColorStop(0,'rgba(217,70,239,.55)');rg.addColorStop(1,'rgba(217,70,239,0)');
+ x.fillStyle=rg;x.fillRect(0,0,1080,1350);
+ let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ x.fillStyle='#fff';
+ for(let i=0;i<170;i++){x.globalAlpha=.25+rnd()*.75;const r=rnd()<.85?2:3.4;
+   x.beginPath();x.arc(rnd()*1080,rnd()*1350,r,0,7);x.fill()}
+ x.globalAlpha=1;
+ x.beginPath();x.arc(918,150,52,0,7);x.fillStyle='#f5d97e';x.fill();
+ x.beginPath();x.arc(892,132,46,0,7);x.fillStyle='#3b0764';x.fill();
+ x.textAlign='center';
+ x.fillStyle='#e9d5ff';x.font='30px sans-serif';
+ x.fillText('S O U L M A T E   T Y P E',540,150);
+ x.font='bold 54px sans-serif';x.fillStyle='#fff';
+ x.fillText('我的正缘是',540,248);
+ const tg=x.createLinearGradient(240,0,840,0);
+ tg.addColorStop(0,'#fbcfe8');tg.addColorStop(.55,'#e879f9');tg.addColorStop(1,'#a78bfa');
+ x.fillStyle=tg;x.font='900 118px sans-serif';
+ x.fillText(result.name,540,392);
+ x.fillStyle='#f5d0fe';x.font='38px sans-serif';
+ x.fillText(result.tag,540,472);
+ x.strokeStyle='rgba(233,213,255,.5)';x.lineWidth=2;
+ x.beginPath();x.moveTo(340,530);x.lineTo(740,530);x.stroke();
+ x.fillStyle='#ede9fe';x.font='40px sans-serif';
+ let y=wrap(x,result.portrait,540,620,860,64);
+ y+=36;x.fillStyle='#f9a8d4';x.font='bold 42px sans-serif';
+ x.fillText('隐藏正缘 · '+hidden.name,540,y);
+ x.fillStyle='rgba(221,214,254,.85)';x.font='30px sans-serif';
+ x.fillText('你的正缘是哪种男明星类型？',540,1246);
+ x.font='26px sans-serif';x.fillStyle='rgba(196,181,253,.75)';
+ x.fillText('趣味测试，不是心理诊断',540,1300);
+ return c;
+}
+async function saveCard(){
+ const c=drawCard();
+ const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+ const file=new File([blob],'我的正缘类型.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:'我的正缘类型'});return}catch(e){if(e.name==='AbortError')return}
+ }
+ $('cardImg').src=URL.createObjectURL(blob);
+ $('overlay').classList.add('on');
+}
+</script>
+</body>
+</html>
